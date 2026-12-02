@@ -1,14 +1,12 @@
 
-// ABDOUSTORE - SCHEMATIC LIBRARY
-
 const SCHEMATICS = [
   {
     id: "quartz-stash",
     name: "Quartz Stash",
     category: "Stashes",
     description: "",
-    image: "assets/images/quartz-stash.png",
-    download: "downloads/quartz-stash.litematic"
+    image: "Capture d’écran 2026-12-02 181320.png",
+    download: "Quartz_stash_from_AbdouStore.litematic"
   }
 ];
 
@@ -30,11 +28,13 @@ const escapeHTML = value =>
   }[c]));
 
 function cardMarkup(item) {
+  const picture = item.image
+    ? `<img src="${escapeHTML(item.image)}" alt="${escapeHTML(item.name)} preview" loading="lazy">`
+    : `<div class="card-placeholder">▦</div>`;
+
   return `
     <article class="build-card" tabindex="0" role="button" data-id="${escapeHTML(item.id)}">
-      <div class="card-image">
-        <img src="${escapeHTML(item.image)}" alt="${escapeHTML(item.name)}" loading="lazy">
-      </div>
+      <div class="card-image">${picture}</div>
       <div class="card-content">
         <span class="card-category">${escapeHTML(item.category)}</span>
         <h3>${escapeHTML(item.name)}</h3>
@@ -76,21 +76,27 @@ function openDetails(id) {
   const item = SCHEMATICS.find(entry => entry.id === id);
   if (!item) return;
 
+  const image = item.image
+    ? `<img src="${escapeHTML(item.image)}" alt="${escapeHTML(item.name)} preview">`
+    : "";
+
+  const download = item.download
+    ? `<a class="download" href="${escapeHTML(item.download)}" download>Download schematic ↓</a>`
+    : `<span class="download disabled">Download not added yet</span>`;
+
   const backdrop = document.createElement("div");
   backdrop.className = "detail-backdrop";
 
   backdrop.innerHTML = `
-    <section class="detail" role="dialog" aria-modal="true">
+    <section class="detail" role="dialog" aria-modal="true" aria-label="${escapeHTML(item.name)} details">
       <button class="close" aria-label="Close">×</button>
-      <img src="${escapeHTML(item.image)}" alt="${escapeHTML(item.name)}">
+      ${image}
       <div class="detail-meta">
         <span class="pill">${escapeHTML(item.category)}</span>
       </div>
       <h2>${escapeHTML(item.name)}</h2>
       ${item.description ? `<p>${escapeHTML(item.description)}</p>` : ""}
-      <a class="download" href="${escapeHTML(item.download)}" download>
-        Download schematic ↓
-      </a>
+      ${download}
     </section>
   `;
 
