@@ -1,12 +1,24 @@
 
+// Add new schematics inside the SCHEMATICS list.
+// Keep each download in /downloads and each preview image in /assets/images.
+
 const SCHEMATICS = [
   {
     id: "quartz-stash",
     name: "Quartz Stash",
     category: "Stashes",
     description: "",
-    image: "quartz-stash.png",
-    download: "quartz-stash.litematic"
+    image: "assets/images/quartz-stash.png",
+    download: "downloads/Quartz_stash_from_AbdouStore.litematic"
+  },
+  {
+    id: "insane-1000-furnace-glass-farm",
+    name: "Insane 1000 Furnace Glass Farm",
+    category: "Farms",
+    description: "Best glass farm for Donut SMP. Note: Don't forget to add the hopper minecarts!",
+    price: "FREE",
+    image: "assets/images/1000furnacefarm.png",
+    download: "downloads/insane_1000_furnace_glass_farm_(made by AbdouStore).litematic"
   }
 ];
 
@@ -18,45 +30,66 @@ const emptyMessage = document.getElementById("emptyMessage");
 const resultsCount = document.getElementById("resultsCount");
 const resultsTitle = document.getElementById("resultsTitle");
 
-const escapeHTML = value =>
-  String(value ?? "").replace(/[&<>"']/g, c => ({
-    "&": "&amp;",
-    "<": "&lt;",
-    ">": "&gt;",
-    '"': "&quot;",
-    "'": "&#39;"
-  }[c]));
+const escapeHTML = value => String(value ?? "").replace(/[&<>"']/g, c => ({
+  "&": "&amp;",
+  "<": "&lt;",
+  ">": "&gt;",
+  '"': "&quot;",
+  "'": "&#39;"
+}[c]));
 
 function cardMarkup(item) {
-  return `
-    <article class="build-card" tabindex="0" role="button" data-id="${escapeHTML(item.id)}">
-      <div class="card-image">
-        <img src="${escapeHTML(item.image)}" alt="${escapeHTML(item.name)}" loading="lazy">
+  const picture = item.image
+    ? `<img src="${escapeHTML(item.image)}" alt="${escapeHTML(item.name)} preview" loading="lazy">`
+    : `<div class="card-placeholder">▦</div>`;
+
+  const description = item.description
+    ? `<p>${escapeHTML(item.description)}</p>`
+    : "";
+
+  const price = item.price
+    ? `<span class="card-price">${escapeHTML(item.price)}</span>`
+    : "";
+
+  return `<article class="build-card" tabindex="0" role="button" data-id="${escapeHTML(item.id)}">
+    <div class="card-image">${picture}</div>
+    <div class="card-content">
+      <div class="card-labels">
+        <span class="card-category">${escapeHTML(item.category || "Schematic")}</span>
+        ${price}
       </div>
-      <div class="card-content">
-        <span class="card-category">${escapeHTML(item.category)}</span>
-        <h3>${escapeHTML(item.name)}</h3>
-        ${item.description ? `<p>${escapeHTML(item.description)}</p>` : ""}
-      </div>
-    </article>
-  `;
+      <h3>${escapeHTML(item.name)}</h3>
+      ${description}
+    </div>
+  </article>`;
 }
 
 function render() {
   const term = searchInput.value.trim().toLowerCase();
-  const matches = SCHEMATICS.filter(item =>
-    [item.name, item.category, item.description]
-      .join(" ").toLowerCase().includes(term)
-  );
+
+  const matches = SCHEMATICS.filter(item => {
+    const searchable = [
+      item.name,
+      item.category,
+      item.description
+    ].join(" ").toLowerCase();
+
+    return searchable.includes(term);
+  });
 
   grid.innerHTML = matches.map(cardMarkup).join("");
-  resultsCount.textContent = `${matches.length} ${matches.length === 1 ? "schematic" : "schematics"}`;
+
+  resultsCount.textContent =
+    `${matches.length} ${matches.length === 1 ? "schematic" : "schematics"}`;
+
   resultsTitle.textContent = term ? "Search results" : "Schematics";
+
   emptyState.hidden = matches.length > 0;
 
   if (SCHEMATICS.length === 0) {
     emptyTitle.textContent = "No schematics added yet";
-    emptyMessage.textContent = "Your schematic library is empty for now.";
+    emptyMessage.textContent =
+      "Your schematic library is empty for now. Add your first build to app.js.";
   } else {
     emptyTitle.textContent = "No matching schematics";
     emptyMessage.textContent = "Try another search term.";
@@ -67,41 +100,53 @@ function openDetails(id) {
   const item = SCHEMATICS.find(entry => entry.id === id);
   if (!item) return;
 
+  const image = item.image
+    ? `<img src="${escapeHTML(item.image)}" alt="${escapeHTML(item.name)} preview">`
+    : "";
+
+  const description = item.description
+    ? `<p>${escapeHTML(item.description)}</p>`
+    : "";
+
+  const price = item.price
+    ? `<span class="pill price-pill">${escapeHTML(item.price)}</span>`
+    : "";
+
+  const download = item.download
+    ? `<a class="download" href="${escapeHTML(item.download)}" download>Download schematic ↓</a>`
+    : `<span class="download disabled">Download not added yet</span>`;
+
   const backdrop = document.createElement("div");
   backdrop.className = "detail-backdrop";
 
-  backdrop.innerHTML = `
-    <section class="detail" role="dialog" aria-modal="true">
-      <button class="close" aria-label="Close">×</button>
-      <img src="${escapeHTML(item.image)}" alt="${escapeHTML(item.name)}">
-      <div class="detail-meta">
-        <span class="pill">${escapeHTML(item.category)}</span>
-      </div>
-      <h2>${escapeHTML(item.name)}</h2>
-      ${item.description ? `<p>${escapeHTML(item.description)}</p>` : ""}
-      <a class="download" href="${escapeHTML(item.download)}" download>
-        Download schematic ↓
-      </a>
-    </section>
-  `;
+  backdrop.innerHTML = `<section class="detail" role="dialog" aria-modal="true" aria-label="${escapeHTML(item.name)} details">
+    <button class="close" aria-label="Close">×</button>
+    ${image}
+    <div class="detail-meta">
+      <span class="pill">${escapeHTML(item.category || "Schematic")}</span>
+      ${price}
+    </div>
+    <h2>${escapeHTML(item.name)}</h2>
+    ${description}
+    ${download}
+  </section>`;
 
   document.body.appendChild(backdrop);
 
-  const close = () => {
-    backdrop.remove();
-    document.removeEventListener("keydown", handleEscape);
-  };
-
-  const handleEscape = event => {
-    if (event.key === "Escape") close();
-  };
+  const close = () => backdrop.remove();
 
   backdrop.querySelector(".close").addEventListener("click", close);
+
   backdrop.addEventListener("click", event => {
     if (event.target === backdrop) close();
   });
 
-  document.addEventListener("keydown", handleEscape);
+  document.addEventListener("keydown", function esc(event) {
+    if (event.key === "Escape") {
+      close();
+      document.removeEventListener("keydown", esc);
+    }
+  });
 }
 
 grid.addEventListener("click", event => {
@@ -110,8 +155,10 @@ grid.addEventListener("click", event => {
 });
 
 grid.addEventListener("keydown", event => {
-  if ((event.key === "Enter" || event.key === " ") &&
-      event.target.matches("[data-id]")) {
+  if (
+    (event.key === "Enter" || event.key === " ") &&
+    event.target.matches("[data-id]")
+  ) {
     event.preventDefault();
     openDetails(event.target.dataset.id);
   }
