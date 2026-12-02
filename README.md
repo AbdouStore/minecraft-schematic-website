@@ -1,56 +1,62 @@
-# AbdouStore — Minecraft schematic website
+# AbdouStore — Minecraft Schematics
 
-This is a static website starter. It runs without a build step, framework, or coding software.
+A simple static website with a dark theme, green accent and a search bar. The catalogue starts empty: add your own schematics to `app.js`.
 
-## Files
-- `index.html` — page structure
-- `styles.css` — dark green design and responsive layout
-- `app.js` — demo catalogue, search, filters, details, materials and download links
-- `assets/` — favicon and a simple site icon
+## Preview
+1. Unzip this folder.
+2. Open `abdoustore-website`.
+3. Double-click `index.html`.
 
-## Preview on your computer
-1. Download and unzip the folder.
-2. Open the unzipped `abdoustore-website` folder.
-3. Double-click `index.html`. It should open in your browser.
+## Add a schematic
 
-## Upload to GitHub
-1. Open your GitHub repository.
-2. Select **Add file** → **Upload files**.
-3. Open the unzipped `abdoustore-website` folder on your computer.
-4. Select `index.html`, `styles.css`, `app.js`, and the `assets` folder. Upload the contents, not an extra nested folder.
-5. Scroll down and click **Commit changes**.
+You need:
+- A `.litematic` file (or another schematic file format you want to share).
+- A screenshot of the build (optional, but recommended).
+- Its name, category, short description and Minecraft version.
 
-The repository root should contain `index.html`, `styles.css`, `app.js`, and `assets/`.
+### 1. Add the download file
+1. In the website folder, create a folder named `downloads`.
+2. Put your schematic file in it, for example `iron-farm.litematic`.
+3. The path will be `downloads/iron-farm.litematic`.
 
-## Add your own builds
-Open `app.js` in a text editor (Notepad on Windows or TextEdit in plain-text mode on Mac). Find the `const BUILDS = [` section. Each object is one build. Copy an existing object, paste it before the closing `];`, then change its values.
+### 2. Add a screenshot (optional)
+1. Create `assets/images`.
+2. Put a picture in it, for example `iron-farm.jpg`.
+3. The path will be `assets/images/iron-farm.jpg`.
 
-Fields:
-- `id`: unique lowercase ID, use hyphens, e.g. `"my-new-farm"`
-- `name`: build title
-- `category`: `"farm"`, `"base"`, or `"redstone"`
-- `description`: short summary
-- `version`: Minecraft version tested
-- `difficulty`: `"Easy"`, `"Medium"`, or `"Hard"`
-- `size`: `"Small"`, `"Medium"`, or `"Large"`
-- `status`: `"free"` or `"premium"`
-- `icon`: a simple symbol for the demo artwork
-- `art`: two colour values for the placeholder artwork
-- `featured`: `true` or `false`
-- `materials`: list of `[["Material name", "quantity"], ...]`
-- `notes`: build instructions or notes
-- `download`: direct URL to your downloadable schematic file, or `""` until ready
+### 3. Add its information
+1. Open `app.js` with Notepad.
+2. Find `const SCHEMATICS = [`.
+3. Copy this example and paste it between the square brackets:
 
-For a free build, paste a shareable download URL into `download`. Make sure the file is intended for public download and test the link in a private/incognito browser window. Never put passwords, private information, or secret keys in this file.
+```js
+{
+  id: "iron-farm",
+  name: "Iron Farm",
+  category: "Farm",
+  description: "A compact iron farm for survival worlds.",
+  version: "Java 1.21.1",
+  difficulty: "Easy",
+  image: "assets/images/iron-farm.jpg",
+  download: "downloads/iron-farm.litematic"
+}
+```
 
-## Add real screenshots
-This starter uses CSS placeholder artwork, so it does not pretend the demo entries are real builds. To add your own images:
-1. Put your image files in a folder such as `assets/images/`.
-2. In `app.js`, add an `image` field to a build, e.g. `image: "assets/images/my-farm.jpg",`
-3. In `cardMarkup`, replace the card image markup with an image element when `build.image` exists. (If you want, ask ChatGPT to make this change for you after you've added your images.)
+4. Replace the example details with your own. Keep the quotation marks and commas.
+5. Save `app.js`, then refresh `index.html` in your browser.
 
-## Important notes
-- The sample build names, material counts, versions and descriptions are demo content. Verify and replace them before publishing.
-- The premium badge is only a catalogue label. No payments, accounts or protected downloads are implemented.
-- This is an independent fan project and is not affiliated with Mojang or Microsoft.
-- For a real shop later, involve a parent/guardian and use a payment provider whose age and seller rules are followed. Do not collect card details yourself.
+For multiple schematics, put a comma after each object, then add the next object.
+
+## What appears on the website
+- Search matches the schematic name, category, description, Minecraft version and difficulty.
+- Clicking a result opens its details.
+- The download button links to the file in the `downloads` folder.
+- There is no materials list.
+
+## Update GitHub
+Whenever you change the website, upload the changed files/folders to the same GitHub repository and commit the changes. If you add a new schematic, upload its `.litematic` file, optional screenshot, and updated `app.js` too.
+
+## Important
+- GitHub Pages is a static website host. Anyone who can access the site can access files linked for download. Only upload files you are allowed to share publicly.
+- Test each download and screenshot path before publishing.
+- The site is an independent fan project and is not affiliated with Mojang or Microsoft.

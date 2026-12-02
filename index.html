@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b110d">
+  <meta name="description" content="Find and download Minecraft schematics at AbdouStore.">
+  <title>AbdouStore — Minecraft Schematics</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="./" aria-label="AbdouStore home">
+      <span class="brand-mark">A</span><span>Abdou<span class="brand-accent">Store</span></span>
+    </a>
+    <span class="header-note">MINECRAFT SCHEMATIC LIBRARY</span>
+  </header>
+
+  <main>
+    <section class="search-home">
+      <p class="eyebrow">WELCOME TO ABDOUSTORE</p>
+      <h1>Find your next <span>Minecraft build.</span></h1>
+      <p class="intro">Search farms, bases and other schematics.</p>
+      <label class="search-box">
+        <span class="search-icon" aria-hidden="true">⌕</span>
+        <input id="searchInput" type="search" placeholder="Search schematics..." autocomplete="off" aria-label="Search schematics">
+        <kbd>Enter</kbd>
+      </label>
+    </section>
+
+    <section class="results-section" aria-live="polite">
+      <div class="results-heading">
+        <h2 id="resultsTitle">Schematics</h2>
+        <span id="resultsCount"></span>
+      </div>
+      <div class="build-grid" id="buildGrid"></div>
+      <div class="empty-state" id="emptyState">
+        <span class="empty-icon">⌕</span>
+        <h3 id="emptyTitle">No schematics added yet</h3>
+        <p id="emptyMessage">When you add your first schematic, it will appear here. Search by name or category once your library has builds.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="brand footer-brand" href="./"><span class="brand-mark">A</span><span>Abdou<span class="brand-accent">Store</span></span></a>
+    <span>Independent Minecraft fan project. Not affiliated with Mojang or Microsoft.</span>
+    <span>© <span id="year"></span> AbdouStore</span>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
