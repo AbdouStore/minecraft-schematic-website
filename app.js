@@ -5,8 +5,8 @@ const SCHEMATICS = [
     name: "Quartz Stash",
     category: "Stashes",
     description: "",
-    image: "Capture d’écran 2026-12-02 181320.png",
-    download: "Quartz_stash_from_AbdouStore.litematic"
+    image: "quartz-stash.png",
+    download: "quartz-stash.litematic"
   }
 ];
 
@@ -28,13 +28,11 @@ const escapeHTML = value =>
   }[c]));
 
 function cardMarkup(item) {
-  const picture = item.image
-    ? `<img src="${escapeHTML(item.image)}" alt="${escapeHTML(item.name)} preview" loading="lazy">`
-    : `<div class="card-placeholder">▦</div>`;
-
   return `
     <article class="build-card" tabindex="0" role="button" data-id="${escapeHTML(item.id)}">
-      <div class="card-image">${picture}</div>
+      <div class="card-image">
+        <img src="${escapeHTML(item.image)}" alt="${escapeHTML(item.name)}" loading="lazy">
+      </div>
       <div class="card-content">
         <span class="card-category">${escapeHTML(item.category)}</span>
         <h3>${escapeHTML(item.name)}</h3>
@@ -46,21 +44,14 @@ function cardMarkup(item) {
 
 function render() {
   const term = searchInput.value.trim().toLowerCase();
-
   const matches = SCHEMATICS.filter(item =>
     [item.name, item.category, item.description]
-      .join(" ")
-      .toLowerCase()
-      .includes(term)
+      .join(" ").toLowerCase().includes(term)
   );
 
   grid.innerHTML = matches.map(cardMarkup).join("");
-
-  resultsCount.textContent =
-    `${matches.length} ${matches.length === 1 ? "schematic" : "schematics"}`;
-
+  resultsCount.textContent = `${matches.length} ${matches.length === 1 ? "schematic" : "schematics"}`;
   resultsTitle.textContent = term ? "Search results" : "Schematics";
-
   emptyState.hidden = matches.length > 0;
 
   if (SCHEMATICS.length === 0) {
@@ -76,27 +67,21 @@ function openDetails(id) {
   const item = SCHEMATICS.find(entry => entry.id === id);
   if (!item) return;
 
-  const image = item.image
-    ? `<img src="${escapeHTML(item.image)}" alt="${escapeHTML(item.name)} preview">`
-    : "";
-
-  const download = item.download
-    ? `<a class="download" href="${escapeHTML(item.download)}" download>Download schematic ↓</a>`
-    : `<span class="download disabled">Download not added yet</span>`;
-
   const backdrop = document.createElement("div");
   backdrop.className = "detail-backdrop";
 
   backdrop.innerHTML = `
-    <section class="detail" role="dialog" aria-modal="true" aria-label="${escapeHTML(item.name)} details">
+    <section class="detail" role="dialog" aria-modal="true">
       <button class="close" aria-label="Close">×</button>
-      ${image}
+      <img src="${escapeHTML(item.image)}" alt="${escapeHTML(item.name)}">
       <div class="detail-meta">
         <span class="pill">${escapeHTML(item.category)}</span>
       </div>
       <h2>${escapeHTML(item.name)}</h2>
       ${item.description ? `<p>${escapeHTML(item.description)}</p>` : ""}
-      ${download}
+      <a class="download" href="${escapeHTML(item.download)}" download>
+        Download schematic ↓
+      </a>
     </section>
   `;
 
@@ -112,7 +97,6 @@ function openDetails(id) {
   };
 
   backdrop.querySelector(".close").addEventListener("click", close);
-
   backdrop.addEventListener("click", event => {
     if (event.target === backdrop) close();
   });
@@ -126,10 +110,8 @@ grid.addEventListener("click", event => {
 });
 
 grid.addEventListener("keydown", event => {
-  if (
-    (event.key === "Enter" || event.key === " ") &&
-    event.target.matches("[data-id]")
-  ) {
+  if ((event.key === "Enter" || event.key === " ") &&
+      event.target.matches("[data-id]")) {
     event.preventDefault();
     openDetails(event.target.dataset.id);
   }
@@ -144,7 +126,6 @@ searchInput.addEventListener("keydown", event => {
   }
 });
 
-document.getElementById("year").textContent =
-  new Date().getFullYear();
+document.getElementById("year").textContent = new Date().getFullYear();
 
 render();
