@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101512">
+  <meta name="description" content="Browse Minecraft farms, bases and redstone schematics.">
+  <title>AbdouStore — Minecraft Schematics</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="announcement"><span class="pulse"></span> A community library for your next Minecraft build</div>
+  <header class="site-header">
+    <a class="brand" href="#" aria-label="AbdouStore home">
+      <span class="brand-mark">B</span><span>BLOCK<span class="brand-accent">VAULT</span></span>
+    </a>
+    <nav class="desktop-nav" aria-label="Main navigation">
+      <a class="active" href="#library">Library</a>
+      <a href="#how-it-works">How it works</a>
+      <a href="#about">About</a>
+    </nav>
+    <a class="header-button" href="#library">Explore builds <span>↗</span></a>
+    <button class="mobile-menu" id="mobileMenu" aria-label="Open menu" aria-expanded="false">☰</button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="eyebrow-dot"></span> THE MINECRAFT SCHEMATIC LIBRARY</div>
+        <h1>Build bigger.<br><span>Build smarter.</span></h1>
+        <p class="hero-description">Find useful farms, unforgettable bases and clever redstone builds. Pick a design, check the materials and get building.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#library">Explore the library <span>↓</span></a>
+          <a class="button button-quiet" href="#how-it-works">How it works</a>
+        </div>
+        <div class="hero-proof">
+          <div class="proof-icon">▦</div>
+          <div><strong>Made for builders</strong><small>Clear details. Handy downloads. Less guesswork.</small></div>
+        </div>
+      </div>
+      <div class="hero-art" aria-label="Pixel-art landscape illustration">
+        <div class="art-glow"></div>
+        <div class="art-label"><span class="live-dot"></span> YOUR NEXT PROJECT STARTS HERE</div>
+        <div class="pixel-scene">
+          <div class="sun"></div>
+          <div class="cloud cloud-one"></div><div class="cloud cloud-two"></div>
+          <div class="mountain mountain-back"></div><div class="mountain mountain-front"></div>
+          <div class="tree tree-one"><i></i><b></b></div><div class="tree tree-two"><i></i><b></b></div>
+          <div class="house"><div class="roof"></div><div class="house-body"><i></i><b></b><em></em></div></div>
+          <div class="ground"></div>
+        </div>
+        <div class="art-caption"><span>01 / START EXPLORING</span><span>✦ SURVIVAL • CREATIVE • REDSTONE</span></div>
+      </div>
+    </section>
+
+    <section class="stats-strip" aria-label="Library highlights">
+      <div><strong id="totalCount">06</strong><span>DEMO BUILDS</span></div>
+      <div><strong>03</strong><span>CATEGORIES</span></div>
+      <div><strong>100%</strong><span>BUILDER FOCUSED</span></div>
+      <p>Small beginnings. Big builds.</p>
+    </section>
+
+    <section class="library section-wrap" id="library">
+      <div class="section-heading">
+        <div><div class="eyebrow">THE COLLECTION</div><h2>Find your next <span>build.</span></h2><p>Browse the demo collection or search for something specific.</p></div>
+        <div class="collection-note"><span class="note-icon">✳</span> New builds will appear here</div>
+      </div>
+
+      <div class="toolbar">
+        <label class="search-box">
+          <span class="search-icon">⌕</span>
+          <input id="searchInput" type="search" placeholder="Search builds, tags or descriptions..." autocomplete="off">
+          <kbd>⌘ K</kbd>
+        </label>
+        <label class="sort-control"><span>Sort:</span>
+          <select id="sortSelect" aria-label="Sort builds">
+            <option value="featured">Featured</option>
+            <option value="name">Name A–Z</option>
+            <option value="easy">Easiest first</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="filter-row" id="filterRow" aria-label="Filter by category">
+        <button class="filter-chip selected" data-filter="all">All builds <span id="allFilterCount">6</span></button>
+        <button class="filter-chip" data-filter="farm">Farms</button>
+        <button class="filter-chip" data-filter="base">Bases</button>
+        <button class="filter-chip" data-filter="redstone">Redstone</button>
+        <span class="filter-spacer"></span>
+        <button class="filter-chip free-filter" data-filter="free">♧ Free only</button>
+      </div>
+
+      <div class="results-line"><span id="resultsLabel">Showing all builds</span><button id="clearFilters" class="clear-button">Clear filters ↗</button></div>
+      <div class="build-grid" id="buildGrid" aria-live="polite"></div>
+      <div class="empty-state" id="emptyState" hidden><div class="empty-icon">⌕</div><h3>No builds found</h3><p>Try a different search or clear your filters.</p><button class="button button-primary" id="emptyClear">Clear filters</button></div>
+    </section>
+
+    <section class="how-section" id="how-it-works">
+      <div class="section-wrap">
+        <div class="section-heading compact"><div><div class="eyebrow">SIMPLE BY DESIGN</div><h2>From browse to <span>build.</span></h2></div></div>
+        <div class="steps-grid">
+          <article class="step-card"><span class="step-number">01</span><div class="step-icon">⌕</div><h3>Find a build</h3><p>Search the library and filter by the type of project you want to make.</p></article>
+          <article class="step-card"><span class="step-number">02</span><div class="step-icon">▤</div><h3>Check the details</h3><p>Review screenshots, Minecraft version, difficulty and the materials list.</p></article>
+          <article class="step-card"><span class="step-number">03</span><div class="step-icon">↓</div><h3>Download & build</h3><p>Get the schematic file and use the included notes to start building.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="about-section section-wrap" id="about">
+      <div class="about-card"><div class="about-symbol">⬡</div><div><div class="eyebrow">ABOUT ABDOUSTORE</div><h2>A library made for <span>builders.</span></h2><p>AbdouStore is a home for practical farms, creative bases and useful Minecraft designs. This is the starter version — add your own builds and make it yours.</p></div><a class="button button-outline" href="mailto:hello@example.com">Get in touch ↗</a></div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><a class="brand footer-brand" href="#"><span class="brand-mark">B</span><span>BLOCK<span class="brand-accent">VAULT</span></span></a><span>Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.</span><span>© <span id="year"></span> AbdouStore</span></footer>
+
+  <div class="modal-backdrop" id="detailModal" hidden>
+    <section class="detail-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" id="modalClose" aria-label="Close details">×</button>
+      <div id="modalContent"></div>
+    </section>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
