@@ -21,7 +21,7 @@ const SCHEMATICS = [
     name: "Copper Base",
     category: "Bases",
     description: "Cool copper base with regear",
-    image: "copper-base.png",
+    image: "coper base.png",
     download: "copperbase.litematic"
   }
 ];
