@@ -13,9 +13,16 @@ const SCHEMATICS = [
     name: "Insane 1000 Furnace Glass Farm",
     category: "Farms",
     description: "Best glass farm for Donut SMP. Note: Don't forget to add the hopper minecarts!",
-    price: "FREE",
     image: "1000furnacefarm.png",
     download: "insane_1000_furnace_glass_farm_(made by AbdouStore).litematic"
+  },
+  {
+    id: "copper-base",
+    name: "Copper Base",
+    category: "Bases",
+    description: "Cool copper base with regear",
+    image: "copper-base.png",
+    download: "copperbase.litematic"
   }
 ];
 
@@ -35,7 +42,6 @@ const escapeHTML = value => String(value ?? "").replace(/[&<>"']/g, c => ({
   "'": "&#39;"
 }[c]));
 
-// Correctly handles spaces and special characters in filenames
 const fileURL = path =>
   path.split("/").map(part => encodeURIComponent(part)).join("/");
 
