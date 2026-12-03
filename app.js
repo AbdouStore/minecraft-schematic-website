@@ -26,6 +26,8 @@ const SCHEMATICS = [
   }
 ];
 
+const SITE_BASE = "/minecraft-schematic-website/";
+
 const searchInput = document.getElementById("searchInput");
 const grid = document.getElementById("buildGrid");
 const emptyState = document.getElementById("emptyState");
@@ -43,7 +45,9 @@ const escapeHTML = value => String(value ?? "").replace(/[&<>"']/g, c => ({
 }[c]));
 
 const fileURL = path =>
-  path.split("/").map(part => encodeURIComponent(part)).join("/");
+  SITE_BASE + path.split("/")
+    .map(part => encodeURIComponent(part))
+    .join("/");
 
 function cardMarkup(item) {
   const picture = item.image
