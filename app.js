@@ -31,6 +31,14 @@ const SCHEMATICS = [
     description: "Simple and easy super smelter has 50 furnaces and cheap to build.",
     image: "simple super smelter.png",
     download: "simplesupersmelter.litematic"
+  },
+  {
+    id: "beginner-bamboo-farm",
+    name: "Beginner Bamboo Farm",
+    category: "Farms",
+    description: "1 module bamboo farm easy and cheap to build.",
+    image: "beginerbamboofarm.png",
+    download: "beginerbamboofarm.litematic"
   }
 ];
 
