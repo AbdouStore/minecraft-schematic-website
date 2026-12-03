@@ -1,15 +1,12 @@
 
-// Add new schematics inside the SCHEMATICS list.
-// Keep each download in /downloads and each preview image in /assets/images.
-
 const SCHEMATICS = [
   {
     id: "quartz-stash",
     name: "Quartz Stash",
     category: "Stashes",
     description: "",
-    image: "assets/images/quartz-stash.png",
-    download: "downloads/Quartz_stash_from_AbdouStore.litematic"
+    image: "quartz-stash.png",
+    download: "quartz-stash.litematic"
   },
   {
     id: "insane-1000-furnace-glass-farm",
@@ -17,8 +14,8 @@ const SCHEMATICS = [
     category: "Farms",
     description: "Best glass farm for Donut SMP. Note: Don't forget to add the hopper minecarts!",
     price: "FREE",
-    image: "assets/images/1000furnacefarm.png",
-    download: "downloads/insane_1000_furnace_glass_farm_(made by AbdouStore).litematic"
+    image: "1000furnacefarm.png",
+    download: "insane_1000_furnace_glass_farm_(made by AbdouStore).litematic"
   }
 ];
 
@@ -38,9 +35,13 @@ const escapeHTML = value => String(value ?? "").replace(/[&<>"']/g, c => ({
   "'": "&#39;"
 }[c]));
 
+// Correctly handles spaces and special characters in filenames
+const fileURL = path =>
+  path.split("/").map(part => encodeURIComponent(part)).join("/");
+
 function cardMarkup(item) {
   const picture = item.image
-    ? `<img src="${escapeHTML(item.image)}" alt="${escapeHTML(item.name)} preview" loading="lazy">`
+    ? `<img src="${escapeHTML(fileURL(item.image))}" alt="${escapeHTML(item.name)} preview" loading="lazy">`
     : `<div class="card-placeholder">▦</div>`;
 
   const description = item.description
@@ -101,7 +102,7 @@ function openDetails(id) {
   if (!item) return;
 
   const image = item.image
-    ? `<img src="${escapeHTML(item.image)}" alt="${escapeHTML(item.name)} preview">`
+    ? `<img src="${escapeHTML(fileURL(item.image))}" alt="${escapeHTML(item.name)} preview">`
     : "";
 
   const description = item.description
@@ -113,7 +114,7 @@ function openDetails(id) {
     : "";
 
   const download = item.download
-    ? `<a class="download" href="${escapeHTML(item.download)}" download>Download schematic ↓</a>`
+    ? `<a class="download" href="${escapeHTML(fileURL(item.download))}" download>Download schematic ↓</a>`
     : `<span class="download disabled">Download not added yet</span>`;
 
   const backdrop = document.createElement("div");
