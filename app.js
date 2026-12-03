@@ -23,6 +23,14 @@ const SCHEMATICS = [
     description: "Cool copper base with regear",
     image: "coper base.png",
     download: "copperbase.litematic"
+  },
+  {
+    id: "simple-super-smelter",
+    name: "Simple and Easy Super Smelter",
+    category: "Farms",
+    description: "Simple and easy super smelter has 50 furnaces and cheap to build.",
+    image: "simple super smelter.png",
+    download: "simplesupersmelter.litematic"
   }
 ];
 
