@@ -39,6 +39,22 @@ const SCHEMATICS = [
     description: "1 module bamboo farm easy and cheap to build.",
     image: "beginerbamboofarm.png",
     download: "beginerbamboofarm.litematic"
+  },
+  {
+    id: "wensstt-boneblock-crafter",
+    name: "Wensstt Boneblock Crafter",
+    category: "Farms",
+    description: "Fastest boneblock crafter by Wensstt",
+    image: "bbc.png",
+    download: "Wensstt BBC Ultimate v1 fixed.litematic"
+  },
+  {
+    id: "wensstt-bonemeal-tower",
+    name: "Wensstt 10 Mod Bonemeal Tower",
+    category: "Farms",
+    description: "10 mod bonemeal farm by Wensstt",
+    image: "bonemealfarm.png",
+    download: "wensstt 10 mod tower V.2.litematic"
   }
 ];
 
