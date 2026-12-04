@@ -11,3 +11,38 @@ main{width:min(1000px,90%);margin:0 auto}.search-home{text-align:center;padding:
 .detail-backdrop{position:fixed;inset:0;z-index:5;background:#000b;display:grid;place-items:center;padding:20px}.detail-backdrop[hidden]{display:none}.detail{width:min(620px,100%);max-height:90vh;overflow:auto;background:var(--panel);border:1px solid #49634d;border-radius:14px;padding:22px;position:relative}.close{position:absolute;right:13px;top:10px;border:0;background:transparent;color:var(--text);font-size:26px;cursor:pointer}.detail img{width:100%;max-height:250px;object-fit:cover;border-radius:8px}.detail h2{margin:17px 0 7px}.detail p{color:var(--muted);font-size:13px;line-height:1.7}.detail-meta{display:flex;gap:8px;flex-wrap:wrap;margin:13px 0}.pill{border:1px solid var(--line);border-radius:20px;padding:5px 9px;color:#c5d6c8;font:10px var(--mono)}.download{display:inline-block;margin-top:8px;padding:11px 15px;border-radius:7px;background:var(--green);color:#0b180e;text-decoration:none;font-weight:800;font-size:12px}.download.disabled{opacity:.5;pointer-events:none}
 .site-footer{border-top:1px solid #ffffff12;padding:22px clamp(20px,7vw,100px);display:flex;align-items:center;justify-content:space-between;gap:15px;color:#718078;font-size:10px}.footer-brand{font-size:14px}.footer-brand .brand-mark{width:25px;height:25px;font-size:13px}
 @media(max-width:600px){.site-header{height:65px}.header-note{font-size:8px}.brand{font-size:18px}.search-home{padding-top:75px}.search-box{height:56px}.site-footer{align-items:flex-start;flex-direction:column}.results-section{padding-bottom:55px}}
+
+.discord-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 17px;
+  background: #238b52;
+  color: white;
+  text-decoration: none;
+  border-radius: 9px;
+  font-weight: 700;
+  font-size: 14px;
+  transition: 0.2s ease;
+}
+
+.discord-button:hover {
+  background: #2eaa66;
+  transform: translateY(-2px);
+}
+
+@media (max-width: 650px) {
+  .site-header {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .header-note {
+    display: none;
+  }
+
+  .discord-button {
+    margin-left: auto;
+  }
+}
