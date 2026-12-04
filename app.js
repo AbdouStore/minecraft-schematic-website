@@ -451,6 +451,13 @@ function addEnhancementStyles() {
 }
 
 // --------------------------------------------------
+// IMPORTANT: CREATE CONTROLS BEFORE EVENT LISTENERS
+// --------------------------------------------------
+
+createEnhancements();
+addEnhancementStyles();
+
+// --------------------------------------------------
 // STATISTICS
 // --------------------------------------------------
 
@@ -919,9 +926,6 @@ document.getElementById("sortSelect")
 // --------------------------------------------------
 // START WEBSITE
 // --------------------------------------------------
-
-createEnhancements();
-addEnhancementStyles();
 
 document.getElementById("year").textContent =
   new Date().getFullYear();
