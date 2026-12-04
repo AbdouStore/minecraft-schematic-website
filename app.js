@@ -55,6 +55,14 @@ const SCHEMATICS = [
     description: "10 mod bonemeal farm by Wensstt",
     image: "bonemealfarm.png",
     download: "wensstt 10 mod tower V.2.litematic"
+  },
+  {
+    id: "sugarcane-farm",
+    name: "Sugarcane Farm",
+    category: "Farms",
+    description: "The best sugarcane farm for Donut SMP by Wensstt.",
+    image: "sugarcanefarm.png",
+    download: "Wenssttcane 40 mod fullbase v1.litematic"
   }
 ];
 
