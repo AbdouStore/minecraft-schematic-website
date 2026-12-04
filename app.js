@@ -63,6 +63,22 @@ const SCHEMATICS = [
     description: "The best sugarcane farm for Donut SMP by Wensstt.",
     image: "sugarcanefarm.png",
     download: "Wenssttcane 40 mod fullbase v1.litematic"
+  },
+  {
+    id: "100-mod-mossy-cobblestone-farm",
+    name: "100 Mod Mossy Cobblestone Farm",
+    category: "Farms",
+    description: "The best mossy cobblestone farm for Donut SMP by Wensstt.",
+    image: "100modmossycobblestonefarm.png",
+    download: "Wensstt 100 Mod Mossy Cobblestone v2.1.litematic"
+  },
+  {
+    id: "6-mod-berry-farm",
+    name: "6 Mod Berry Farm",
+    category: "Farms",
+    description: "6 mod berry farm for Donut SMP by Wensstt.",
+    image: "sweetberryfarm.png",
+    download: "Wensstt Berry 6 mod fullbase v1.litematic"
   }
 ];
 
