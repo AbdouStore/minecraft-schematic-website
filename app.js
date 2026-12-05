@@ -1,3 +1,6 @@
+(function () {
+  function initializeAbdouStore() {
+
 const SCHEMATICS = [
   {
     id: "quartz-stash",
@@ -97,6 +100,10 @@ const resultsCount = document.getElementById("resultsCount");
 const resultsTitle = document.getElementById("resultsTitle");
 const resultsSection = document.querySelector(".results-section");
 
+// --------------------------------------------------
+// STORAGE
+// --------------------------------------------------
+
 function readStorage(key, fallback) {
   try {
     const value = JSON.parse(localStorage.getItem(key));
@@ -119,13 +126,22 @@ let downloadCounts = readStorage(STORAGE.downloads, {});
 
 if (!Array.isArray(favorites)) favorites = [];
 
-if (!downloadCounts || typeof downloadCounts !== "object" || Array.isArray(downloadCounts)) {
+if (
+  !downloadCounts ||
+  typeof downloadCounts !== "object" ||
+  Array.isArray(downloadCounts)
+) {
   downloadCounts = {};
 }
 
 favorites = favorites.filter(id =>
   SCHEMATICS.some(item => item.id === id)
 );
+
+
+// --------------------------------------------------
+// UTILITIES
+// --------------------------------------------------
 
 const escapeHTML = value =>
   String(value ?? "").replace(/[&<>"']/g, c => ({
@@ -153,8 +169,13 @@ function getTotalDownloads() {
   );
 }
 
+// --------------------------------------------------
+// ADD NEW CONTROLS WITHOUT CHANGING HTML
+// --------------------------------------------------
+
 function createEnhancements() {
   if (document.getElementById("abdouTools")) return;
+  if (!resultsSection) return;
 
   const tools = document.createElement("div");
   tools.id = "abdouTools";
@@ -166,18 +187,19 @@ function createEnhancements() {
         <span class="stat-number" id="statSchematics">0</span>
         <span class="stat-label">Schematics</span>
       </div>
+
       <div class="abdou-stat">
         <span class="stat-number" id="statCategories">0</span>
         <span class="stat-label">Categories</span>
       </div>
+
       <div class="abdou-stat">
         <span class="stat-number" id="statDownloads">0</span>
         <span class="stat-label">Download clicks</span>
       </div>
     </div>
 
-    <nav class="category-navigation" id="categoryNavigation"
-      aria-label="Filter by category"></nav>
+    <nav class="category-navigation" id="categoryNavigation" aria-label="Filter by category"></nav>
 
     <div class="abdou-controls">
       <label class="sort-control">
@@ -197,7 +219,12 @@ function createEnhancements() {
   `;
 
   resultsSection.insertBefore(tools, resultsSection.firstChild);
+
 }
+
+// --------------------------------------------------
+// DYNAMIC STYLES AND ANIMATIONS
+// --------------------------------------------------
 
 function addEnhancementStyles() {
   if (document.getElementById("abdouEnhancementStyles")) return;
@@ -206,409 +233,287 @@ function addEnhancementStyles() {
   style.id = "abdouEnhancementStyles";
 
   style.textContent = `
-    .abdou-tools { margin-bottom:25px; }
+    .abdou-tools {
+      margin-bottom: 25px;
+    }
 
     .abdou-stats {
-      display:grid;
-      grid-template-columns:repeat(3,1fr);
-      gap:12px;
-      margin-bottom:22px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 22px;
     }
 
     .abdou-stat {
-      background:linear-gradient(145deg,#17251b,#111a14);
-      border:1px solid #29392d;
-      border-radius:11px;
-      padding:16px;
-      display:flex;
-      flex-direction:column;
-      gap:5px;
-      transition:border-color .2s ease,transform .2s ease;
+      background: linear-gradient(145deg, #17251b, #111a14);
+      border: 1px solid #29392d;
+      border-radius: 11px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      transition: border-color .2s ease, transform .2s ease;
     }
 
     .abdou-stat:hover {
-      border-color:#76d58a;
-      transform:translateY(-2px);
+      border-color: #76d58a;
+      transform: translateY(-2px);
     }
 
     .stat-number {
-      font-size:23px;
-      font-weight:800;
-      color:#76d58a;
+      font-size: 23px;
+      font-weight: 800;
+      color: #76d58a;
     }
 
     .stat-label {
-      font:10px var(--mono);
-      color:#91a096;
+      font: 10px var(--mono);
+      color: #91a096;
     }
 
     .abdou-controls {
-      display:flex;
-      align-items:center;
-      justify-content:space-between;
-      flex-wrap:wrap;
-      gap:12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
     }
 
     .sort-control {
-      display:flex;
-      align-items:center;
-      gap:10px;
-      color:#91a096;
-      font-size:12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #91a096;
+      font-size: 12px;
     }
 
     .sort-control select {
-      background:#111a14;
-      color:#edf5ee;
-      border:1px solid #35483a;
-      border-radius:8px;
-      padding:9px 12px;
-      font:12px var(--sans);
-      cursor:pointer;
+      background: #111a14;
+      color: #edf5ee;
+      border: 1px solid #35483a;
+      border-radius: 8px;
+      padding: 9px 12px;
+      font: 12px var(--sans);
+      cursor: pointer;
     }
 
     .favorites-filter {
-      background:#17231a;
-      color:#edf5ee;
-      border:1px solid #35483a;
-      border-radius:8px;
-      padding:10px 14px;
-      font:12px var(--sans);
-      font-weight:700;
-      cursor:pointer;
-      transition:.2s ease;
+      background: #17231a;
+      color: #edf5ee;
+      border: 1px solid #35483a;
+      border-radius: 8px;
+      padding: 10px 14px;
+      font: 12px var(--sans);
+      font-weight: 700;
+      cursor: pointer;
+      transition: .2s ease;
     }
 
     .favorites-filter:hover,
     .favorites-filter.active {
-      background:#76d58a;
-      color:#0b180e;
-      border-color:#76d58a;
+      background: #76d58a;
+      color: #0b180e;
+      border-color: #76d58a;
     }
 
-    .card-image { position:relative; }
+    .card-image {
+      position: relative;
+    }
 
     .card-image img {
-      opacity:0;
-      transition:opacity .35s ease,transform .45s ease;
+      opacity: 0;
+      transition: opacity .35s ease, transform .45s ease;
     }
 
-    .card-image img.loaded { opacity:1; }
+    .card-image img.loaded {
+      opacity: 1;
+    }
 
     .build-card {
-      animation:abdouCardEnter .35s ease both;
-      animation-delay:calc(var(--card-index,0) * 35ms);
+      animation: abdouCardEnter .35s ease both;
+      animation-delay: calc(var(--card-index, 0) * 35ms);
     }
 
     @keyframes abdouCardEnter {
-      from { opacity:0;transform:translateY(10px); }
-      to { opacity:1;transform:translateY(0); }
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
     }
 
     .card-favorite {
-      position:absolute;
-      top:10px;
-      right:10px;
-      z-index:1;
-      width:34px;
-      height:34px;
-      border:1px solid #ffffff35;
-      border-radius:9px;
-      background:#0b110dce;
-      color:white;
-      font-size:20px;
-      cursor:pointer;
-      display:grid;
-      place-items:center;
-      transition:.2s ease;
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      z-index: 1;
+      width: 34px;
+      height: 34px;
+      border: 1px solid #ffffff35;
+      border-radius: 9px;
+      background: #0b110dce;
+      color: white;
+      font-size: 20px;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: .2s ease;
     }
 
     .card-favorite:hover,
     .card-favorite.active {
-      background:#76d58a;
-      color:#0b180e;
-      border-color:#76d58a;
+      background: #76d58a;
+      color: #0b180e;
+      border-color: #76d58a;
+    }
+
+    .details-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 14px;
+      padding: 9px 12px;
+      border: 1px solid #49634f;
+      border-radius: 8px;
+      background: transparent;
+      color: #dce9df;
+      font: 11px var(--sans);
+      font-weight: 700;
+      cursor: pointer;
+      transition: .2s ease;
+    }
+
+    .details-button:hover {
+      background: #76d58a;
+      color: #0b180e;
+      border-color: #76d58a;
+    }
+
+    .image-missing::after,
+    .featured-image-missing::after {
+      content: "Preview unavailable";
+      color: #91a096;
+      font: 10px var(--mono);
+    }
+
+    .featured-image-missing {
+      display: grid;
+      place-items: center;
+      min-height: 145px;
+      background: #17251b;
     }
 
     .card-downloads {
-      display:block;
-      margin-top:11px;
-      color:#91a096;
-      font:10px var(--mono);
+      display: block;
+      margin-top: 11px;
+      color: #91a096;
+      font: 10px var(--mono);
     }
+
 
     .detail-download-count {
-      color:#91a096;
-      font:10px var(--mono);
-      margin:12px 0 0;
+      color: #91a096;
+      font: 10px var(--mono);
+      margin: 12px 0 0;
     }
 
+
+    /* AbdouStore additions: hero, categories, featured, cursor and reveals */
     html { scroll-behavior:smooth; }
-
     .abdou-hero {
-      position:relative;
-      overflow:hidden;
-      isolation:isolate;
-      margin:0 0 34px;
-      padding:clamp(34px,7vw,76px);
-      border:1px solid #294331;
-      border-radius:22px;
-      background:radial-gradient(ellipse at 80% 20%,#245a35 0%,transparent 42%),linear-gradient(135deg,#14251a,#0d1510);
+      position: relative; overflow: hidden; isolation: isolate;
+      margin: 0 0 34px; padding: clamp(34px, 7vw, 76px);
+      border: 1px solid #294331; border-radius: 22px;
+      background: radial-gradient(ellipse at 80% 20%, #245a35 0%, transparent 42%), linear-gradient(135deg,#101b13,#14251a 58%,#0d1510);
     }
-
-    .abdou-hero::before,
-    .abdou-hero::after {
-      content:"";
-      position:absolute;
-      z-index:-1;
-      border-radius:50%;
-      pointer-events:none;
-    }
-
-    .abdou-hero::before {
-      width:260px;
-      height:260px;
-      right:5%;
-      top:-90px;
-      border:1px solid #76d58a45;
-      box-shadow:0 0 70px #49b86b22;
-      animation:heroFloat 8s ease-in-out infinite alternate;
-    }
-
-    .abdou-hero::after {
-      width:140px;
-      height:140px;
-      right:23%;
-      bottom:-90px;
-      background:#76d58a12;
-      animation:heroFloat 6s ease-in-out infinite alternate-reverse;
-    }
-
-    @keyframes heroFloat {
-      from { transform:translateY(-8px) rotate(0deg); }
-      to { transform:translateY(18px) rotate(12deg); }
-    }
-
-    .abdou-hero h1 {
-      max-width:760px;
-      margin:14px 0;
-      color:#f1f8f2;
-      font-size:clamp(34px,6vw,66px);
-      line-height:1.04;
-      letter-spacing:-2px;
-    }
-
+    .abdou-hero::before,.abdou-hero::after { content:""; position:absolute; z-index:-1; border-radius:50%; filter:blur(2px); pointer-events:none; }
+    .abdou-hero::before { width:260px;height:260px;right:5%;top:-90px;border:1px solid #76d58a45;box-shadow:0 0 70px #49b86b22;animation:heroFloat 8s ease-in-out infinite alternate; }
+    .abdou-hero::after { width:140px;height:140px;right:23%;bottom:-90px;background:#76d58a12;animation:heroFloat 6s ease-in-out infinite alternate-reverse; }
+    .hero-kicker { color:#91dba1; font:11px var(--mono); letter-spacing:2px; text-transform:uppercase; }
+    .abdou-hero h1 { max-width:760px; margin:14px 0; color:#f1f8f2; font-size:clamp(34px,6vw,66px); line-height:1.04; letter-spacing:-2px; }
     .abdou-hero h1 span { color:#76d58a; }
-
-    .abdou-hero p {
-      max-width:570px;
-      color:#aab9ad;
-      line-height:1.7;
-    }
-
-    .hero-tag {
-      color:#8ed99d;
-      font:10px var(--mono);
-      letter-spacing:2px;
-    }
-
-    .hero-actions {
-      display:flex;
-      flex-wrap:wrap;
-      gap:10px;
-      margin-top:24px;
-    }
-
-    .hero-button {
-      display:inline-flex;
-      align-items:center;
-      justify-content:center;
-      padding:12px 17px;
-      border-radius:9px;
-      background:#76d58a;
-      color:#0b180e;
-      text-decoration:none;
-      font-weight:800;
-      font-size:12px;
-      border:1px solid #76d58a;
-    }
-
-    .hero-button.secondary {
-      background:transparent;
-      color:#e7f2e9;
-      border-color:#49634f;
-    }
-
+    .abdou-hero p { max-width:570px; color:#aab9ad; line-height:1.7; }
+    .hero-actions { display:flex; flex-wrap:wrap; gap:12px; margin-top:24px; }
+    .hero-button { display:inline-flex; align-items:center; justify-content:center; padding:12px 18px; border-radius:9px; text-decoration:none; font-weight:800; font-size:13px; transition:transform .2s,background .2s; }
+    .hero-button.primary { background:#76d58a;color:#0b180e; }
+    .hero-button.secondary { border:1px solid #46614c;color:#e5f1e7; }
+    .hero-button:hover { transform:translateY(-3px); }
     .featured-section { margin:0 0 38px; }
-
-    .featured-heading {
-      display:flex;
-      align-items:end;
-      justify-content:space-between;
-      gap:12px;
-      margin-bottom:16px;
-    }
-
-    .featured-heading h2 {
-      margin:0;
-      color:#edf5ee;
-      font-size:22px;
-    }
-
-    .featured-heading span {
-      color:#91a096;
-      font:10px var(--mono);
-    }
-
-    .featured-grid {
-      display:grid;
-      grid-template-columns:repeat(3,minmax(0,1fr));
-      gap:14px;
-    }
-
-    .featured-card {
-      min-width:0;
-      overflow:hidden;
-      border:1px solid #2b3c30;
-      border-radius:13px;
-      background:#121d15;
-      cursor:pointer;
-      transition:transform .25s,border-color .25s;
-    }
-
-    .featured-card:hover {
-      transform:translateY(-5px);
-      border-color:#76d58a;
-    }
-
-    .featured-card img {
-      width:100%;
-      height:145px;
-      object-fit:cover;
-      display:block;
-    }
-
+    .featured-heading { display:flex; align-items:end; justify-content:space-between; gap:12px; margin-bottom:16px; }
+    .featured-heading h2 { margin:0;color:#edf5ee;font-size:22px; }
+    .featured-heading span { color:#91a096;font:10px var(--mono); }
+    .featured-grid { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px; }
+    .featured-card { min-width:0;overflow:hidden;border:1px solid #2b3c30;border-radius:13px;background:#121d15;cursor:pointer;transition:transform .25s,border-color .25s; }
+    .featured-card:hover { transform:translateY(-5px);border-color:#76d58a; }
+    .featured-card img { width:100%;height:145px;object-fit:cover;display:block; }
     .featured-card-copy { padding:13px; }
+    .featured-card small { color:#8ed99d;font:10px var(--mono); }
+    .featured-card h3 { margin:7px 0 0;color:#edf5ee;font-size:14px; }
+    .category-navigation { display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px; }
+    .category-chip { border:1px solid #35483a;border-radius:999px;background:#111a14;color:#aab9ad;padding:9px 14px;font:11px var(--sans);cursor:pointer;transition:.2s; }
+    .category-chip:hover,.category-chip.active { background:#76d58a;border-color:#76d58a;color:#0b180e; }
+    .abdou-reveal { opacity:0;transform:translateY(22px);transition:opacity .65s ease,transform .65s ease; }
+    .build-card.abdou-reveal { animation:none; }
+    .abdou-reveal.is-visible { opacity:1;transform:translateY(0); }
+    body.abdou-page-ready { animation:abdouPageIn .55s ease both; }
+    body.abdou-page-leaving { opacity:0;transform:translateY(5px);transition:opacity .18s ease,transform .18s ease; }
+    @keyframes abdouPageIn { from {opacity:0} to {opacity:1} }
+    @keyframes heroFloat { from {transform:translate3d(0,0,0) rotate(0)} to {transform:translate3d(-18px,18px,0) rotate(12deg)} }
+    .abdou-cursor-dot,.abdou-cursor-ring { position:fixed;left:0;top:0;z-index:99999;pointer-events:none;border-radius:50%;opacity:0;transform:translate(-50%,-50%); }
+    .abdou-cursor-dot { width:5px;height:5px;background:#9af0aa; }
+    .abdou-cursor-ring { width:30px;height:30px;border:1px solid #76d58a99;transition:width .18s,height .18s,border-color .18s; }
+    body.abdou-cursor-active,.abdou-cursor-active a,.abdou-cursor-active button { cursor:none !important; }
+    .abdou-cursor-ring.hovering { width:48px;height:48px;border-color:#9af0aa; }
+    @media (pointer:coarse),(prefers-reduced-motion:reduce) { .abdou-cursor-dot,.abdou-cursor-ring {display:none!important} body.abdou-cursor-active,body.abdou-cursor-active a,body.abdou-cursor-active button {cursor:auto!important} .abdou-reveal {opacity:1;transform:none;transition:none} .abdou-hero::before,.abdou-hero::after {animation:none} }
+    @media (max-width:760px) { .featured-grid {grid-template-columns:1fr} .featured-card {display:grid;grid-template-columns:110px 1fr;align-items:center} .featured-card img {height:100%;min-height:90px} .abdou-hero {padding:30px 22px} }
 
-    .featured-card small {
-      color:#8ed99d;
-      font:10px var(--mono);
-    }
-
-    .featured-card h3 {
-      margin:7px 0 0;
-      color:#edf5ee;
-      font-size:14px;
-    }
-
-    .category-navigation {
-      display:flex;
-      flex-wrap:wrap;
-      gap:8px;
-      margin:0 0 20px;
-    }
-
-    .category-chip {
-      border:1px solid #35483a;
-      border-radius:999px;
-      padding:9px 15px;
-      background:#111a14;
-      color:#c4d2c7;
-      cursor:pointer;
-      font:12px var(--sans);
-      transition:.2s ease;
-    }
-
-    .category-chip:hover,
-    .category-chip.active {
-      background:#76d58a;
-      color:#0b180e;
-      border-color:#76d58a;
-    }
-
-    .abdou-cursor-dot,
-    .abdou-cursor-ring {
-      position:fixed;
-      top:0;
-      left:0;
-      pointer-events:none;
-      z-index:99999;
-      border-radius:50%;
-      transform:translate(-50%,-50%);
-    }
-
-    .abdou-cursor-dot {
-      width:6px;
-      height:6px;
-      background:#76d58a;
-    }
-
-    .abdou-cursor-ring {
-      width:30px;
-      height:30px;
-      border:1px solid #76d58a99;
-      transition:width .2s,height .2s,border-color .2s;
-    }
-
-    .abdou-cursor-ring.hovering {
-      width:44px;
-      height:44px;
-      border-color:#76d58a;
-    }
-
-    body.abdou-cursor-active,
-    body.abdou-cursor-active a,
-    body.abdou-cursor-active button {
-      cursor:none;
-    }
-
-    .abdou-reveal {
-      opacity:0;
-      transform:translateY(18px);
-      transition:opacity .6s ease,transform .6s ease;
-    }
-
-    .abdou-reveal.visible {
-      opacity:1;
-      transform:translateY(0);
-    }
-
-    @media (pointer:coarse),(prefers-reduced-motion:reduce) {
-      .abdou-cursor-dot,.abdou-cursor-ring { display:none!important; }
-      body.abdou-cursor-active,
-      body.abdou-cursor-active a,
-      body.abdou-cursor-active button { cursor:auto!important; }
-      .abdou-reveal { opacity:1;transform:none;transition:none; }
-      .abdou-hero::before,.abdou-hero::after { animation:none; }
-    }
-
-    @media (max-width:760px) {
-      .featured-grid { grid-template-columns:1fr; }
-      .featured-card {
-        display:grid;
-        grid-template-columns:110px 1fr;
-        align-items:center;
+    @media (max-width: 600px) {
+      .abdou-stats {
+        gap: 7px;
       }
-      .featured-card img { height:100%;min-height:90px; }
-      .abdou-hero { padding:30px 22px; }
+
+      .abdou-stat {
+        padding: 11px 8px;
+      }
+
+      .stat-number {
+        font-size: 19px;
+      }
+
+      .stat-label {
+        font-size: 8px;
+      }
+
+      .abdou-controls {
+        align-items: stretch;
+      }
+
+      .sort-control {
+        flex-wrap: wrap;
+      }
+
+      .sort-control select {
+        max-width: 100%;
+      }
+
+      .favorites-filter {
+        padding: 9px;
+      }
     }
 
-    @media (max-width:600px) {
-      .abdou-stats { gap:7px; }
-      .abdou-stat { padding:11px 8px; }
-      .stat-number { font-size:19px; }
-      .stat-label { font-size:8px; }
-      .abdou-controls { align-items:stretch; }
-      .sort-control { flex-wrap:wrap; }
-      .sort-control select { max-width:100%; }
-      .favorites-filter { padding:9px; }
+    @media (prefers-reduced-motion: reduce) {
+      .build-card {
+        animation: none !important;
+      }
     }
   `;
 
   document.head.appendChild(style);
 }
-// --------------------------------------------------
+    // --------------------------------------------------
 // HOMEPAGE FEATURES
 // --------------------------------------------------
 
@@ -619,6 +524,8 @@ const FEATURED_IDS = [
 ];
 
 function createHomepageSections() {
+  if (!resultsSection || !resultsSection.parentNode) return;
+
   if (!document.getElementById("abdouHero")) {
     const hero = document.createElement("section");
     hero.id = "abdouHero";
@@ -649,10 +556,18 @@ function renderFeatured() {
   if (!target) return;
   const items = FEATURED_IDS.map(id => SCHEMATICS.find(item => item.id === id)).filter(Boolean);
   target.innerHTML = items.map(item => `
-    <article class="featured-card" tabindex="0" role="button" data-featured-id="${escapeHTML(item.id)}">
+    <article class="featured-card abdou-reveal" tabindex="0" role="button" data-featured-id="${escapeHTML(item.id)}" aria-label="View ${escapeHTML(item.name)} details">
       <img src="${escapeHTML(fileURL(item.image))}" alt="${escapeHTML(item.name)} preview" loading="lazy">
       <div class="featured-card-copy"><small>FEATURED · ${escapeHTML(item.category)}</small><h3>${escapeHTML(item.name)}</h3></div>
     </article>`).join("");
+
+  target.querySelectorAll("img").forEach(img => {
+    img.addEventListener("error", () => {
+      img.style.display = "none";
+      img.parentElement.classList.add("featured-image-missing");
+    }, { once: true });
+  });
+  observeRevealElements(target);
 }
 
 function updateCategoryButtons() {
@@ -730,14 +645,33 @@ document.addEventListener("click", event => {
     render();
     return;
   }
+
+  if (event.target.closest("[data-favorite-id]")) return;
+
+  const detailsButton = event.target.closest("[data-details-id]");
+  if (detailsButton) {
+    openDetails(detailsButton.dataset.detailsId);
+    return;
+  }
+
   const featuredCard = event.target.closest("[data-featured-id]");
-  if (featuredCard) openDetails(featuredCard.dataset.featuredId);
+  if (featuredCard) {
+    openDetails(featuredCard.dataset.featuredId);
+    return;
+  }
+
+  const card = event.target.closest(".build-card[data-id]");
+  if (card) openDetails(card.dataset.id);
 });
 
 document.addEventListener("keydown", event => {
-  if ((event.key === "Enter" || event.key === " ") && event.target.matches("[data-featured-id]")) {
+  if (event.key !== "Enter" && event.key !== " ") return;
+  if (event.target.closest("button, a, input, select, textarea")) return;
+
+  const card = event.target.closest(".build-card[data-id], [data-featured-id]");
+  if (card) {
     event.preventDefault();
-    openDetails(event.target.dataset.featuredId);
+    openDetails(card.dataset.id || card.dataset.featuredId);
   }
 });
 
@@ -750,14 +684,13 @@ function updateStatistics() {
     SCHEMATICS.map(item => item.category).filter(Boolean)
   );
 
-  document.getElementById("statSchematics").textContent =
-    SCHEMATICS.length;
+  const schematicStat = document.getElementById("statSchematics");
+  const categoryStat = document.getElementById("statCategories");
+  const downloadStat = document.getElementById("statDownloads");
 
-  document.getElementById("statCategories").textContent =
-    categories.size;
-
-  document.getElementById("statDownloads").textContent =
-    getTotalDownloads().toLocaleString();
+  if (schematicStat) schematicStat.textContent = SCHEMATICS.length;
+  if (categoryStat) categoryStat.textContent = categories.size;
+  if (downloadStat) downloadStat.textContent = getTotalDownloads().toLocaleString();
 }
 
 // Build dynamic controls before attaching their event listeners.
@@ -782,6 +715,7 @@ function toggleFavorite(id) {
 
 function updateFavoritesButton() {
   const button = document.getElementById("favoritesFilter");
+  if (!button) return;
 
   button.classList.toggle("active", favoritesOnly);
 
@@ -810,6 +744,7 @@ document.getElementById("favoritesFilter")?.addEventListener("click", () => {
   updateFavoritesButton();
   render();
 });
+
 
 // --------------------------------------------------
 // SEARCH
@@ -876,12 +811,7 @@ function cardMarkup(item) {
     ? `<p>${escapeHTML(item.description)}</p>`
     : "";
 
-  const price = item.price
-    ? `<span class="card-price">${escapeHTML(item.price)}</span>`
-    : "";
-
   const downloads = getDownloadCount(item.id);
-
   const downloadInfo = downloads > 0
     ? `<span class="card-downloads">↓ ${downloads} download clicks</span>`
     : "";
@@ -889,183 +819,291 @@ function cardMarkup(item) {
   return `
     <article
       class="build-card abdou-reveal"
-        <article
-    class="build-card abdou-reveal"
-    data-id="${escapeHTML(item.id)}"
-    tabindex="0"
-  >
-    <div class="card-image">
-      ${picture}
-      <button
-        type="button"
-        class="favorite-button ${isFavorite ? "active" : ""}"
-        data-favorite-id="${escapeHTML(item.id)}"
-        aria-label="${isFavorite ? "Remove from" : "Add to"} favorites"
-      >${isFavorite ? "★" : "☆"}</button>
-      ${price}
-    </div>
+      tabindex="0"
+      role="button"
+      data-id="${escapeHTML(item.id)}"
+      aria-label="View ${escapeHTML(item.name)} details">
 
-    <div class="card-content">
-      <span class="card-category">${escapeHTML(item.category || "Other")}</span>
-      <h3>${escapeHTML(item.name)}</h3>
-      ${description}
-
-      <div class="card-footer">
-        ${downloadInfo}
+      <div class="card-image">
+        ${picture}
         <button
           type="button"
-          class="details-button"
-          data-details-id="${escapeHTML(item.id)}"
-        >View details →</button>
+          class="card-favorite ${isFavorite ? "active" : ""}"
+          data-favorite-id="${escapeHTML(item.id)}"
+          aria-label="${isFavorite ? "Remove from" : "Add to"} favorites"
+          aria-pressed="${isFavorite}">
+          ${isFavorite ? "★" : "☆"}
+        </button>
       </div>
-    </div>
-  </article>
+
+      <div class="card-content">
+        <div class="card-labels">
+          <span class="card-category">${escapeHTML(item.category || "Schematic")}</span>
+        </div>
+        <h3>${escapeHTML(item.name)}</h3>
+        ${description}
+        ${downloadInfo}
+        <button type="button" class="details-button" data-details-id="${escapeHTML(item.id)}">
+          View details →
+        </button>
+      </div>
+    </article>
   `;
+}
+    // --------------------------------------------------
+// IMAGE LOADING
+// --------------------------------------------------
+
+function setupImages(container) {
+  if (!container) return;
+
+  container.querySelectorAll(".card-image img").forEach(img => {
+    const loaded = () => img.classList.add("loaded");
+
+    const failed = () => {
+      const placeholder = document.createElement("div");
+      placeholder.className = "card-placeholder";
+      placeholder.textContent = "▦";
+      img.replaceWith(placeholder);
+    };
+
+    img.addEventListener("load", loaded, { once: true });
+    img.addEventListener("error", failed, { once: true });
+
+    if (img.complete) {
+      if (img.naturalWidth > 0) loaded();
+      else failed();
+    }
+  });
 }
 
 // --------------------------------------------------
-// RENDER SCHEMATICS
+// SORTING AND RENDERING
 // --------------------------------------------------
 
 function render() {
-  const grid = document.getElementById("buildGrid");
-  if (!grid) return;
+  if (!grid || !searchInput) return;
+  const term = searchInput.value.trim().toLowerCase();
 
-  const searchInput = document.getElementById("searchInput");
-  const searchTerm = searchInput ? searchInput.value.trim().toLowerCase() : "";
+  let matches = SCHEMATICS.filter(item => {
+    const searchMatches = matchesSearch(item, term);
 
-  let filtered = SCHEMATICS.filter(item => {
-    const matchesCategory =
+    const favoriteMatches =
+      !favoritesOnly || favorites.includes(item.id);
+    const categoryMatches =
       activeCategory === "All" || item.category === activeCategory;
 
-    const matchesFavorite =
-      !favoritesOnly || favorites.includes(item.id);
-
-    return matchesCategory &&
-      matchesFavorite &&
-      matchesSearch(item, searchTerm);
+    return searchMatches && favoriteMatches && categoryMatches;
   });
 
-  const sortSelect = document.getElementById("sortSelect");
+  const sortControl = document.getElementById("sortSelect");
+  const sortMode = sortControl ? sortControl.value : "default";
 
-  if (sortSelect) {
-    switch (sortSelect.value) {
-      case "name":
-        filtered.sort((a, b) => a.name.localeCompare(b.name));
-        break;
+  if (sortMode === "az") {
+    matches.sort((a, b) =>
+      a.name.localeCompare(b.name)
+    );
+  }
 
-      case "downloads":
-        filtered.sort((a, b) => getDownloadCount(b.id) - getDownloadCount(a.id));
-        break;
+  if (sortMode === "za") {
+    matches.sort((a, b) =>
+      b.name.localeCompare(a.name)
+    );
+  }
 
-      case "newest":
-        filtered.sort((a, b) =>
-          new Date(b.date || 0) - new Date(a.date || 0)
-        );
-        break;
+  if (sortMode === "downloads") {
+    matches.sort((a, b) =>
+      getDownloadCount(b.id) - getDownloadCount(a.id)
+    );
+  }
+
+  grid.innerHTML = matches.map(cardMarkup).join("");
+
+  setupImages(grid);
+
+  grid.querySelectorAll(".build-card").forEach((card, index) => {
+    card.style.setProperty("--card-index", Math.min(index, 12));
+  });
+
+  if (resultsCount) {
+    resultsCount.textContent = `${matches.length} ${matches.length === 1 ? "schematic" : "schematics"}`;
+  }
+
+  if (resultsTitle) {
+    if (favoritesOnly) resultsTitle.textContent = "Your Favorites";
+    else resultsTitle.textContent = term ? "Search Results" : "Schematics";
+  }
+
+  if (emptyState) emptyState.hidden = matches.length > 0;
+
+  if (matches.length === 0 && emptyTitle && emptyMessage) {
+    if (favoritesOnly && favorites.length === 0) {
+      emptyTitle.textContent = "No favorites yet";
+      emptyMessage.textContent =
+        "Click the star on any schematic to save it here.";
+    } else if (favoritesOnly) {
+      emptyTitle.textContent = "No matching favorites";
+      emptyMessage.textContent =
+        "Try another search term.";
+    } else if (SCHEMATICS.length === 0) {
+      emptyTitle.textContent = "No schematics added yet";
+      emptyMessage.textContent =
+        "Your schematic library is empty for now.";
+    } else {
+      emptyTitle.textContent = "No matching schematics";
+      emptyMessage.textContent =
+        "Try another search term.";
     }
   }
 
-  grid.innerHTML = filtered.length
-    ? filtered.map(cardMarkup).join("")
-    : `<div class="empty-state">
-         <h3>No schematics found</h3>
-         <p>Try changing your search or filters.</p>
-         <button type="button" id="clearFilters">Clear filters</button>
-       </div>`;
-
-  const count = document.getElementById("resultsCount");
-  if (count) {
-    count.textContent = `${filtered.length} schematic${filtered.length === 1 ? "" : "s"} found`;
-  }
-
-  updateCategoryButtons();
-  updateFavoritesButton();
-  observeRevealElements(grid);
   updateStatistics();
+  updateFavoritesButton();
+  updateCategoryButtons();
+  observeRevealElements(grid);
 }
 
 // --------------------------------------------------
-// DETAILS BUTTONS
+// OPEN SCHEMATIC DETAILS
+// --------------------------------------------------
+
+function openDetails(id) {
+  const item = SCHEMATICS.find(entry => entry.id === id);
+  if (!item) return;
+
+  document.querySelectorAll(".detail-backdrop").forEach(node => node.remove());
+
+  const image = item.image
+    ? `<img src="${escapeHTML(fileURL(item.image))}"
+        alt="${escapeHTML(item.name)} preview">`
+    : "";
+
+  const description = item.description
+    ? `<p>${escapeHTML(item.description)}</p>`
+    : "";
+
+  const price = item.price
+    ? `<span class="pill price-pill">${escapeHTML(item.price)}</span>`
+    : "";
+
+  const download = item.download
+    ? `<a class="download"
+        href="${escapeHTML(fileURL(item.download))}"
+        data-download-id="${escapeHTML(item.id)}"
+        download>Download schematic ↓</a>`
+    : `<span class="download disabled">Download not added yet</span>`;
+
+  const backdrop = document.createElement("div");
+  backdrop.className = "detail-backdrop";
+
+  backdrop.innerHTML = `
+    <section class="detail"
+      role="dialog"
+      aria-modal="true"
+      aria-label="${escapeHTML(item.name)} details">
+
+      <button type="button" class="close" aria-label="Close">×</button>
+
+      ${image}
+
+      <div class="detail-meta">
+        <span class="pill">
+          ${escapeHTML(item.category || "Schematic")}
+        </span>
+        ${price}
+      </div>
+
+      <h2>${escapeHTML(item.name)}</h2>
+
+      ${description}
+
+      <p class="detail-download-count">
+        Download clicks: <span>${getDownloadCount(item.id)}</span>
+      </p>
+
+      ${download}
+    </section>
+  `;
+
+  document.body.appendChild(backdrop);
+
+  const close = () => backdrop.remove();
+
+  backdrop.querySelector(".close").addEventListener("click", close);
+
+  backdrop.addEventListener("click", event => {
+    if (event.target === backdrop) close();
+  });
+
+  backdrop.addEventListener("keydown", event => {
+    if (event.key === "Escape") close();
+  });
+
+  backdrop.querySelector("img")?.addEventListener("error", event => {
+    event.target.style.display = "none";
+  });
+
+  backdrop.querySelector(".detail")?.setAttribute("tabindex", "-1");
+  backdrop.querySelector(".detail")?.focus();
+}
+
+// --------------------------------------------------
+// DOWNLOAD COUNTER
 // --------------------------------------------------
 
 document.addEventListener("click", event => {
-  const button = event.target.closest("[data-details-id]");
+  const downloadLink = event.target.closest("[data-download-id]");
+  if (!downloadLink) return;
 
-  if (button) {
-    openDetails(button.dataset.detailsId);
-    return;
-  }
+  const id = downloadLink.dataset.downloadId;
 
-  if (event.target.closest("#clearFilters")) {
-    const search = document.getElementById("searchInput");
-    if (search) search.value = "";
+  downloadCounts[id] = getDownloadCount(id) + 1;
 
-    activeCategory = "All";
-    favoritesOnly = false;
+  saveStorage(STORAGE.downloads, downloadCounts);
 
-    const sort = document.getElementById("sortSelect");
-    if (sort) sort.value = "newest";
-
-    render();
-  }
-});
-
-// --------------------------------------------------
-// SEARCH EVENTS
-// --------------------------------------------------
-
-document.getElementById("searchInput")?.addEventListener("input", () => {
-  render();
-});
-
-document.getElementById("sortSelect")?.addEventListener("change", () => {
-  render();
-});
-
-// --------------------------------------------------
-// KEYBOARD ACCESSIBILITY
-// --------------------------------------------------
-
-document.addEventListener("keydown", event => {
-  if (
-    (event.key === "Enter" || event.key === " ") &&
-    event.target.matches(".build-card")
-  ) {
-    if (event.target.closest("button")) return;
-
-    event.preventDefault();
-
-    const id = event.target.dataset.id;
-    if (id) openDetails(id);
-  }
-});
-
-// --------------------------------------------------
-// HOMEPAGE INITIALIZATION
-// --------------------------------------------------
-
-function initializeAbdouStore() {
-  createHomepageSections();
-  setupCustomCursor();
-  setupPageTransitions();
-
-  updateCategoryButtons();
-  renderFeatured();
-  render();
   updateStatistics();
+  render();
 
-  observeRevealElements();
-}
+  const countElement = document.querySelector(
+    ".detail-download-count span"
+  );
 
-if (document.readyState === "loading") {
-  document.addEventListener("DOMContentLoaded", initializeAbdouStore, {
-    once: true
-  });
-} else {
-  initializeAbdouStore();
-}
+  if (countElement) {
+    countElement.textContent = getDownloadCount(id);
+  }
+}, true);
 
 // --------------------------------------------------
-// END OF ABDOUSTORE ENHANCEMENTS
+// SEARCH AND SORT EVENTS
 // --------------------------------------------------
+
+searchInput?.addEventListener("input", render);
+
+searchInput?.addEventListener("keydown", event => {
+  if (event.key === "Enter" && resultsSection) {
+    resultsSection.scrollIntoView({ behavior: "smooth" });
+  }
+});
+
+document.getElementById("sortSelect")?.addEventListener("change", render);
+
+// --------------------------------------------------
+// START WEBSITE
+// --------------------------------------------------
+
+createHomepageSections();
+setupCustomCursor();
+setupPageTransitions();
+
+const yearElement = document.getElementById("year");
+if (yearElement) yearElement.textContent = new Date().getFullYear();
+
+render();
+observeRevealElements(document);
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initializeAbdouStore, { once: true });
+  } else {
+    initializeAbdouStore();
+  }
+})();
