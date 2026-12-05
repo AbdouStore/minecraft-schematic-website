@@ -13,7 +13,8 @@
 <body>
   <header class="site-header">
     <a class="brand" href="./" aria-label="AbdouStore home">
-      <span class="brand-mark">A</span><span>Abdou<span class="brand-accent">Store</span></span>
+      <span class="brand-mark">A</span>
+      <span>Abdou<span class="brand-accent">Store</span></span>
     </a>
 
     <span class="header-note">MINECRAFT SCHEMATIC LIBRARY</span>
@@ -31,11 +32,31 @@
       <p class="eyebrow">WELCOME TO ABDOUSTORE</p>
       <h1>Find your next <span>Minecraft build.</span></h1>
       <p class="intro">Search farms, bases and other schematics.</p>
+
       <label class="search-box">
         <span class="search-icon" aria-hidden="true">⌕</span>
-        <input id="searchInput" type="search" placeholder="Search schematics..." autocomplete="off" aria-label="Search schematics">
+        <input id="searchInput" type="search"
+          placeholder="Search schematics..."
+          autocomplete="off"
+          aria-label="Search schematics">
         <kbd>Enter</kbd>
       </label>
+    </section>
+
+    <!-- HOMEPAGE ADVERTISEMENT -->
+    <section class="ad-banner" aria-label="Advertisement">
+      <div class="ad-banner-content">
+        <span class="ad-label">ADVERTISEMENT</span>
+        <h2>Your project could be featured here.</h2>
+        <p>Reach Minecraft players visiting AbdouStore.</p>
+      </div>
+
+      <a class="ad-contact"
+         href="https://discord.gg/7UTFCAQXg"
+         target="_blank"
+         rel="noopener noreferrer">
+        Advertise with us
+      </a>
     </section>
 
     <section class="results-section" aria-live="polite">
@@ -43,21 +64,62 @@
         <h2 id="resultsTitle">Schematics</h2>
         <span id="resultsCount"></span>
       </div>
+
       <div class="build-grid" id="buildGrid"></div>
+
       <div class="empty-state" id="emptyState">
         <span class="empty-icon">⌕</span>
         <h3 id="emptyTitle">No schematics added yet</h3>
-        <p id="emptyMessage">When you add your first schematic, it will appear here. Search by name or category once your library has builds.</p>
+        <p id="emptyMessage">
+          When you add your first schematic, it will appear here.
+          Search by name or category once your library has builds.
+        </p>
+      </div>
+    </section>
+
+    <!-- SPONSORED PROJECTS -->
+    <section class="sponsored-section">
+      <div class="sponsored-heading">
+        <div>
+          <p class="eyebrow">PARTNERS & PROMOTIONS</p>
+          <h2>Sponsored Projects</h2>
+          <p>Discover projects featured on AbdouStore.</p>
+        </div>
+        <span class="sponsored-tag">SPONSORED</span>
+      </div>
+
+      <div class="sponsored-card">
+        <div class="sponsored-icon">+</div>
+
+        <div class="sponsored-info">
+          <span class="ad-label">AVAILABLE ADVERTISING SPACE</span>
+          <h3>Promote your Minecraft project.</h3>
+          <p>
+            Own a Minecraft server, community or gaming project?
+            Get in touch to discuss being featured here.
+          </p>
+        </div>
+
+        <a class="ad-contact"
+           href="https://discord.gg/7UTFCAQXg"
+           target="_blank"
+           rel="noopener noreferrer">
+          Contact us
+        </a>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <a class="brand footer-brand" href="./"><span class="brand-mark">A</span><span>Abdou<span class="brand-accent">Store</span></span></a>
+    <a class="brand footer-brand" href="./">
+      <span class="brand-mark">A</span>
+      <span>Abdou<span class="brand-accent">Store</span></span>
+    </a>
+
     <span>Independent Minecraft fan project. Not affiliated with Mojang or Microsoft.</span>
     <span>© <span id="year"></span> AbdouStore</span>
   </footer>
 
-<script src="app.js?v=4"></script>
+  <script src="app.js?v=4"></script>
 </body>
 </html>
