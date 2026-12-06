@@ -9,7 +9,104 @@
   <title>AbdouStore — Minecraft Schematics</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
+
+  <!-- COOKIE BANNER STYLES -->
+  <style>
+    .cookie-banner {
+      position: fixed;
+      z-index: 99999;
+      bottom: 20px;
+      left: 20px;
+      width: min(440px, calc(100% - 40px));
+      padding: 22px;
+      background: #111a14;
+      border: 1px solid #29392d;
+      border-radius: 14px;
+      color: #edf5ed;
+      box-shadow: 0 12px 45px rgba(0,0,0,.5);
+      font-family: inherit;
+    }
+
+    .cookie-banner[hidden] {
+      display: none;
+    }
+
+    .cookie-banner h2 {
+      margin: 0 0 10px;
+      font-size: 19px;
+    }
+
+    .cookie-banner p {
+      margin: 0 0 17px;
+      color: #aab9ad;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .cookie-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+    }
+
+    .cookie-buttons button,
+    .cookie-settings-button {
+      border: 1px solid #344638;
+      border-radius: 8px;
+      padding: 10px 14px;
+      cursor: pointer;
+      font: inherit;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .cookie-accept {
+      background: #55c878;
+      color: #07110a;
+      border-color: #55c878 !important;
+    }
+
+    .cookie-reject {
+      background: #1b281f;
+      color: #edf5ed;
+    }
+
+    .cookie-settings {
+      background: transparent;
+      color: #b8c8bb;
+    }
+
+    .cookie-settings-button {
+      position: fixed;
+      z-index: 99998;
+      bottom: 12px;
+      right: 12px;
+      background: #111a14;
+      color: #b8c8bb;
+      border-color: #344638;
+      opacity: .85;
+    }
+
+    .cookie-buttons button:hover,
+    .cookie-settings-button:hover {
+      opacity: .8;
+    }
+
+    @media (max-width: 480px) {
+      .cookie-banner {
+        left: 10px;
+        bottom: 10px;
+        width: calc(100% - 20px);
+        padding: 18px;
+      }
+
+      .cookie-buttons button {
+        flex: 1;
+      }
+    }
+  </style>
 </head>
+
 <body>
   <header class="site-header">
     <a class="brand" href="./" aria-label="AbdouStore home">
@@ -120,9 +217,142 @@
     <span>© <span id="year"></span> AbdouStore</span>
   </footer>
 
+  <!-- COOKIE CONSENT BANNER -->
+  <section
+    class="cookie-banner"
+    id="cookieBanner"
+    role="dialog"
+    aria-modal="false"
+    aria-labelledby="cookieTitle"
+    aria-describedby="cookieDescription"
+    hidden>
+
+    <h2 id="cookieTitle">Your privacy matters</h2>
+
+    <p id="cookieDescription">
+      AbdouStore uses Google Analytics to understand website traffic,
+      such as visitor numbers, pages viewed and device information.
+      Analytics cookies are only enabled if you accept.
+      You can reject analytics or change your choice later.
+    </p>
+
+    <div class="cookie-buttons">
+      <button class="cookie-accept" id="acceptCookies">
+        Accept all
+      </button>
+
+      <button class="cookie-reject" id="rejectCookies">
+        Reject all
+      </button>
+
+      <button class="cookie-settings" id="closeCookieBanner">
+        Close
+      </button>
+    </div>
+  </section>
+
+  <button
+    class="cookie-settings-button"
+    id="openCookieSettings"
+    type="button">
+    Cookie settings
+  </button>
+
+  <!-- EXISTING SUPABASE SCRIPTS -->
   <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script defer src="supabase-config.js"></script>
-<script defer src="app.js?v=4"></script>
-<script defer src="supabase-loader.js"></script>
+  <script defer src="supabase-config.js"></script>
+  <script defer src="app.js?v=4"></script>
+  <script defer src="supabase-loader.js"></script>
+
+  <!-- GOOGLE ANALYTICS + COOKIE CONSENT -->
+  <script>
+    const GA_MEASUREMENT_ID = "G-YWN3V03WC6";
+    const CONSENT_STORAGE_KEY = "abdoustore_analytics_consent";
+
+    const cookieBanner = document.getElementById("cookieBanner");
+    const acceptButton = document.getElementById("acceptCookies");
+    const rejectButton = document.getElementById("rejectCookies");
+    const closeButton = document.getElementById("closeCookieBanner");
+    const settingsButton = document.getElementById("openCookieSettings");
+
+    let analyticsLoaded = false;
+
+    function showCookieBanner() {
+      cookieBanner.hidden = false;
+    }
+
+    function hideCookieBanner() {
+      cookieBanner.hidden = true;
+    }
+
+    function loadGoogleAnalytics() {
+      if (analyticsLoaded) return;
+
+      analyticsLoaded = true;
+
+      window.dataLayer = window.dataLayer || [];
+
+      function gtag() {
+        window.dataLayer.push(arguments);
+      }
+
+      window.gtag = gtag;
+
+      gtag("js", new Date());
+
+      gtag("consent", "default", {
+        analytics_storage: "denied"
+      });
+
+      gtag("consent", "update", {
+        analytics_storage: "granted"
+      });
+
+      const script = document.createElement("script");
+      script.async = true;
+      script.src =
+        "https://www.googletagmanager.com/gtag/js?id=" +
+        encodeURIComponent(GA_MEASUREMENT_ID);
+
+      document.head.appendChild(script);
+
+      gtag("config", GA_MEASUREMENT_ID);
+    }
+
+    function acceptAnalytics() {
+      localStorage.setItem(CONSENT_STORAGE_KEY, "accepted");
+      hideCookieBanner();
+      loadGoogleAnalytics();
+    }
+
+    function rejectAnalytics() {
+      localStorage.setItem(CONSENT_STORAGE_KEY, "rejected");
+
+      if (window.gtag) {
+        window.gtag("consent", "update", {
+          analytics_storage: "denied"
+        });
+      }
+
+      hideCookieBanner();
+    }
+
+    acceptButton.addEventListener("click", acceptAnalytics);
+    rejectButton.addEventListener("click", rejectAnalytics);
+
+    closeButton.addEventListener("click", hideCookieBanner);
+
+    settingsButton.addEventListener("click", showCookieBanner);
+
+    const savedConsent = localStorage.getItem(CONSENT_STORAGE_KEY);
+
+    if (savedConsent === "accepted") {
+      loadGoogleAnalytics();
+    } else if (savedConsent === "rejected") {
+      hideCookieBanner();
+    } else {
+      showCookieBanner();
+    }
+  </script>
 </body>
 </html>
