@@ -18,6 +18,20 @@
 
   window.ABDOUSTORE_DB = client;
 
+  function getPublicFileUrl(path) {
+    if (!path) return "";
+
+    if (path.startsWith("http://") || path.startsWith("https://")) {
+      return path;
+    }
+
+    const { data } = client.storage
+      .from("schematics")
+      .getPublicUrl(path);
+
+    return data.publicUrl;
+  }
+
   try {
     const { data, error } = await client
       .from("schematics")
@@ -37,20 +51,17 @@
       name: item.name,
       category: item.category,
       description: item.description || "",
-      image: item.image_path,
-      download: item.file_path,
+      image: getPublicFileUrl(item.image_path),
+      download: getPublicFileUrl(item.file_path),
       price: item.is_premium ? item.price : 0
     }));
 
     if (window.ABDOUSTORE?.replaceSchematics) {
       window.ABDOUSTORE.replaceSchematics(schematics);
+      console.log("AbdouStore: Schematics loaded from Supabase.");
     } else {
-      console.error(
-        "AbdouStore: replaceSchematics() is not available. Check app.js."
-      );
+      console.error("AbdouStore: replaceSchematics() is unavailable.");
     }
-
-    console.log("AbdouStore: Schematics loaded from Supabase.");
   } catch (error) {
     console.error("AbdouStore Supabase error:", error.message);
   }
