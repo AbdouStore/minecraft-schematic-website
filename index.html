@@ -50,7 +50,8 @@
     }
 
     .cookie-buttons button,
-    .cookie-settings-button {
+    .cookie-settings-button,
+    .privacy-section button {
       border: 1px solid #344638;
       border-radius: 8px;
       padding: 10px 14px;
@@ -90,6 +91,38 @@
     .cookie-buttons button:hover,
     .cookie-settings-button:hover {
       opacity: .8;
+    }
+
+    .privacy-section {
+      max-width: 1000px;
+      margin: 60px auto;
+      padding: 30px 24px;
+      border-top: 1px solid #29392d;
+      color: #edf5ed;
+    }
+
+    .privacy-section h2 {
+      margin: 8px 0 18px;
+    }
+
+    .privacy-section h3 {
+      margin: 24px 0 8px;
+      font-size: 16px;
+    }
+
+    .privacy-section p {
+      color: #aab9ad;
+      line-height: 1.7;
+      font-size: 14px;
+    }
+
+    .privacy-section a {
+      color: #55c878;
+    }
+
+    .privacy-updated {
+      font-size: 12px !important;
+      opacity: .7;
     }
 
     @media (max-width: 480px) {
@@ -207,6 +240,57 @@
     </section>
   </main>
 
+  <!-- PRIVACY & COOKIES -->
+  <section class="privacy-section" id="privacy">
+    <p class="eyebrow">YOUR PRIVACY</p>
+    <h2>Privacy & Cookies</h2>
+
+    <p>
+      AbdouStore uses Google Analytics to understand how visitors
+      use the website and improve the experience.
+    </p>
+
+    <h3>What information is collected?</h3>
+    <p>
+      If you accept analytics cookies, Google Analytics may collect
+      information such as pages visited, browser and device details,
+      approximate location and interactions with the website.
+      Analytics cookies are only enabled after consent.
+    </p>
+
+    <h3>Who receives this information?</h3>
+    <p>
+      Analytics information is sent to Google and made available
+      to AbdouStore through its Google Analytics dashboard.
+      Google processes this information to provide analytics services.
+    </p>
+
+    <h3>Your choices</h3>
+    <p>
+      You can accept or reject analytics cookies.
+      If you reject them, Google Analytics will not be loaded.
+      You can also change your choice later using Cookie settings.
+    </p>
+
+    <h3>Contact</h3>
+    <p>
+      For questions about AbdouStore, you can contact us through
+      our <a href="https://discord.gg/7UTFCAQXg"
+      target="_blank" rel="noopener noreferrer">Discord server</a>.
+    </p>
+
+    <button
+      type="button"
+      class="cookie-settings"
+      onclick="document.getElementById('cookieBanner').hidden = false">
+      Change cookie preferences
+    </button>
+
+    <p class="privacy-updated">
+      Last updated: December 2026
+    </p>
+  </section>
+
   <footer class="site-footer">
     <a class="brand footer-brand" href="./">
       <span class="brand-mark">A</span>
@@ -214,6 +298,9 @@
     </a>
 
     <span>Independent Minecraft fan project. Not affiliated with Mojang or Microsoft.</span>
+
+    <a href="#privacy">Privacy & Cookies</a>
+
     <span>© <span id="year"></span> AbdouStore</span>
   </footer>
 
@@ -341,7 +428,6 @@
     rejectButton.addEventListener("click", rejectAnalytics);
 
     closeButton.addEventListener("click", hideCookieBanner);
-
     settingsButton.addEventListener("click", showCookieBanner);
 
     const savedConsent = localStorage.getItem(CONSENT_STORAGE_KEY);
