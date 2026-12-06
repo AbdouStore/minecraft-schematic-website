@@ -1227,6 +1227,17 @@
         return;
       }
 
+      // FIX: Favorites filter uses event delegation.
+      // This keeps it working even if the button is recreated.
+      const favoritesButton = event.target.closest("#favoritesFilter");
+
+      if (favoritesButton) {
+        event.preventDefault();
+        favoritesOnly = !favoritesOnly;
+        render();
+        return;
+      }
+
       const detailsButton = event.target.closest("[data-details-id]");
 
       if (detailsButton) {
@@ -1299,13 +1310,6 @@
 
     document.getElementById("sortSelect")
       ?.addEventListener("change", render);
-
-    document.getElementById("favoritesFilter")
-      ?.addEventListener("click", () => {
-        favoritesOnly = !favoritesOnly;
-        updateFavoritesButton();
-        render();
-      });
 
     // ==========================================
     // SUPABASE PUBLIC DATA BRIDGE
