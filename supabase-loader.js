@@ -21,15 +21,35 @@
   function getPublicFileUrl(path) {
     if (!path) return "";
 
-    if (path.startsWith("http://") || path.startsWith("https://")) {
-      return path;
-    }
+    if (/^https?:\/\//i.test(path)) return path;
 
     const { data } = client.storage
       .from("schematics")
       .getPublicUrl(path);
 
     return data.publicUrl;
+  }
+
+  const knownIds = {
+    "Quartz Stash": "quartz-stash",
+    "Insane 1000 Furnace Glass Farm": "insane-1000-furnace-glass-farm",
+    "Copper Base": "copper-base",
+    "Simple and Easy Super Smelter": "simple-super-smelter",
+    "Beginner Bamboo Farm": "beginner-bamboo-farm",
+    "Wensstt Boneblock Crafter": "wensstt-boneblock-crafter",
+    "Wensstt 10 Mod Bonemeal Tower": "wensstt-bonemeal-tower",
+    "Sugarcane Farm": "sugarcane-farm",
+    "100 Mod Mossy Cobblestone Farm": "100-mod-mossy-cobblestone-farm",
+    "6 Mod Berry Farm": "6-mod-berry-farm"
+  };
+
+  function getSchematicId(item) {
+    return knownIds[item.name] ||
+      String(item.name)
+        .toLowerCase()
+        .trim()
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-|-$/g, "");
   }
 
   try {
@@ -46,8 +66,8 @@
       return;
     }
 
-    const schematics = data.map((item) => ({
-      id: item.id,
+    const schematics = data.map(item => ({
+      id: getSchematicId(item),
       name: item.name,
       category: item.category,
       description: item.description || "",
@@ -58,10 +78,11 @@
 
     if (window.ABDOUSTORE?.replaceSchematics) {
       window.ABDOUSTORE.replaceSchematics(schematics);
-      console.log("AbdouStore: Schematics loaded from Supabase.");
+      console.log("AbdouStore: Schematics loaded successfully.");
     } else {
       console.error("AbdouStore: replaceSchematics() is unavailable.");
     }
+
   } catch (error) {
     console.error("AbdouStore Supabase error:", error.message);
   }
